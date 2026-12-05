@@ -21,6 +21,10 @@ public class RegistroHabitacionService {
             return "Ingrese una habitación valida";
         }
 
+        if (nombreCliente.trim().length() < 4) {
+            return "Recuerde que el nombre del cliente debe contener al menos cuatro caracteres";
+        }
+
         if (reservaRepository.existeHabitacion(numeroHabitacion)) {
             ReservaHabitacion reserva = new ReservaHabitacion(numeroHabitacion, nombreCliente, fechaReserva);
             reservaRepository.guardar(reserva);
