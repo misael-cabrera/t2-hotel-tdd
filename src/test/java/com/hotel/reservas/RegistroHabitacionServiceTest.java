@@ -40,4 +40,11 @@ class RegistroHabitacionServiceTest {
 
         assertEquals("El registro ha sido exitoso", resultado);
     }
+
+    @Test
+    void test2_deberiaRetornarErrorCuandoHayCamposEnBlanco() {
+        String resultado = service.registrarHabitacion("", clienteValido, fechaFutura);
+
+        assertEquals("Debe ingresar los datos requeridos", resultado);
+    }
 }
