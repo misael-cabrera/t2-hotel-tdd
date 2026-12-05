@@ -61,4 +61,13 @@ class RegistroHabitacionServiceTest {
 
         assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
     }
+
+    @Test
+    void test5_deberiaRetornarErrorCuandoFechaReservaNoEsFutura() {
+        LocalDate fechaHoy = LocalDate.now();
+
+        String resultado = service.registrarHabitacion(habitacionValida, clienteValido, fechaHoy);
+
+        assertEquals("Debe ingresar una fecha valida", resultado);
+    }
 }
