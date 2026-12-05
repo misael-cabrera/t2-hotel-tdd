@@ -54,4 +54,11 @@ class RegistroHabitacionServiceTest {
 
         assertEquals("Ingrese una habitación valida", resultado);
     }
+
+    @Test
+    void test4_deberiaRetornarErrorCuandoNombreClienteEsCorto() {
+        String resultado = service.registrarHabitacion(habitacionValida, "Ana", fechaFutura);
+
+        assertEquals("Recuerde que el nombre del cliente debe contener al menos cuatro caracteres", resultado);
+    }
 }
