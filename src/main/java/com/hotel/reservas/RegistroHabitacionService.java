@@ -11,6 +11,11 @@ public class RegistroHabitacionService {
     }
 
     public String registrarHabitacion(String numeroHabitacion, String nombreCliente, LocalDate fechaReserva) {
+        if (reservaRepository.existeHabitacion(numeroHabitacion)) {
+            ReservaHabitacion reserva = new ReservaHabitacion(numeroHabitacion, nombreCliente, fechaReserva);
+            reservaRepository.guardar(reserva);
+            return "El registro ha sido exitoso";
+        }
         return "";
     }
 }
